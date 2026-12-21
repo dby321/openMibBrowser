@@ -1,0 +1,14 @@
+# dependencies
+node_modules/
+
+# build output
+src-tauri/target/
+src-tauri/gen/
+dist/
+
+# local tooling
+.cargo/
+.DS_Store
+Thumbs.db
+*.log
+.openidea/

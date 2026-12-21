@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>openMibBrowser</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>openMibBrowser</h1>
+      <span class="subtitle">Lightweight open-source SNMP MIB explorer</span>
+    </header>
+
+    <main>
+      <section class="toolbar">
+        <input
+          id="mibPath"
+          type="text"
+          placeholder="Absolute path to a .mib file (e.g. E:\mibs\MY-MIB.txt)"
+          spellcheck="false"
+        />
+        <button id="loadBtn" class="primary">Load file</button>
+        <span class="divider"></span>
+        <input
+          id="searchBox"
+          type="text"
+          placeholder="Search by name or OID..."
+          spellcheck="false"
+        />
+        <button id="searchBtn">Search</button>
+      </section>
+
+      <details class="paste-section">
+        <summary>Paste MIB text instead</summary>
+        <textarea
+          id="mibText"
+          rows="8"
+          placeholder="Paste ASN.1 MIB content here, then click Parse..."
+          spellcheck="false"
+        ></textarea>
+        <div>
+          <button id="loadTextBtn">Parse pasted text</button>
+        </div>
+      </details>
+
+      <div id="status" class="status"></div>
+
+      <section class="content">
+        <div class="panel tree-panel">
+          <h2>MIB Tree <span id="treeCount" class="badge"></span></h2>
+          <div id="tree" class="tree">
+            <p class="muted">No MIB loaded yet. Load a file or paste MIB text to begin.</p>
+          </div>
+        </div>
+        <div class="panel details-panel">
+          <h2>Node details</h2>
+          <div id="details" class="details">
+            <p class="muted">Select a node in the tree or search results to see its details.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>

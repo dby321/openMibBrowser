@@ -1,0 +1,69 @@
+SAMPLE-MIB DEFINITIONS ::= BEGIN
+
+IMPORTS
+    OBJECT-TYPE, MODULE-IDENTITY, Integer32, Counter32
+        FROM SNMPv2-SMI
+    DisplayString
+        FROM SNMPv2-TC;
+
+-- A tiny sample MIB used to test the MIB browser.
+sampleMib MODULE-IDENTITY
+    LAST-UPDATED "202601010000Z"
+    ORGANIZATION "Example Org"
+    CONTACT-INFO "admin@example.com"
+    DESCRIPTION
+        "A tiny sample MIB used to test the MIB browser."
+    ::= { mib-2 999 }
+
+sampleRoot OBJECT IDENTIFIER ::= { sampleMib 1 }
+
+deviceStatus OBJECT-TYPE
+    SYNTAX      INTEGER { up(1), down(2), unknown(3) }
+    MAX-ACCESS  read-only
+    STATUS      current
+    DESCRIPTION "Current operational status of the device."
+    ::= { sampleRoot 1 }
+
+deviceName OBJECT-TYPE
+    SYNTAX      DisplayString (SIZE (0..255))
+    MAX-ACCESS  read-write
+    STATUS      current
+    DESCRIPTION "A human readable name for the device."
+    ::= { sampleRoot 2 }
+
+deviceUptime OBJECT-TYPE
+    SYNTAX      Counter32
+    MAX-ACCESS  read-only
+    STATUS      current
+    DESCRIPTION "Time since the device was started, in hundredths of a second."
+    ::= { sampleRoot 3 }
+
+deviceTable OBJECT-TYPE
+    SYNTAX      SEQUENCE OF DeviceEntry
+    MAX-ACCESS  not-accessible
+    STATUS      current
+    DESCRIPTION "A table of devices."
+    ::= { sampleRoot 4 }
+
+deviceEntry OBJECT-TYPE
+    SYNTAX      DeviceEntry
+    MAX-ACCESS  not-accessible
+    STATUS      current
+    DESCRIPTION "An entry in the device table."
+    ::= { deviceTable 1 }
+
+deviceIndex OBJECT-TYPE
+    SYNTAX      Integer32 (1..65535)
+    MAX-ACCESS  not-accessible
+    STATUS      current
+    DESCRIPTION "A unique index for this device entry."
+    ::= { deviceEntry 1 }
+
+deviceAlias OBJECT-TYPE
+    SYNTAX      DisplayString (SIZE (0..64))
+    MAX-ACCESS  read-create
+    STATUS      current
+    DESCRIPTION "An alias assigned to the device."
+    ::= { deviceEntry 2 }
+
+END
