@@ -952,7 +952,7 @@ END
     actions.appendChild(
       h(
         "button",
-        { class: "ghost-sm", title: "Copy node name", on: { click: () => U.copyText(node.name, "Copied name") } },
+        { title: "Copy node name", on: { click: () => U.copyText(node.name, "Copied name") } },
         "Copy name"
       )
     );

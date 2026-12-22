@@ -12,11 +12,12 @@
     if (!modal) return;
     lastFocused = document.activeElement;
     modal.hidden = false;
-    const first = modal.querySelector("input, textarea, button");
-    if (first && id !== "pasteModal") {
+    const dialog = modal.querySelector(".modal");
+    if (dialog && id !== "pasteModal") {
+      dialog.setAttribute("tabindex", "-1");
       setTimeout(() => {
         try {
-          first.focus();
+          dialog.focus({ preventScroll: true });
         } catch {
           /* ignore */
         }
