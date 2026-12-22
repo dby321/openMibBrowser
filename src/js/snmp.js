@@ -109,7 +109,9 @@
       resultCount: el("resultCount"),
       resultMeta: el("resultMeta"),
       exportJsonBtn: el("exportJsonBtn"),
+      copyJsonBtn: el("copyJsonBtn"),
       exportCsvBtn: el("exportCsvBtn"),
+      copyCsvBtn: el("copyCsvBtn"),
       connStat: el("connStat"),
     };
 
@@ -166,7 +168,9 @@
     els.runBtn.addEventListener("click", run);
     els.cancelBtn.addEventListener("click", cancelWalk);
     els.exportJsonBtn.addEventListener("click", exportJson);
+    els.copyJsonBtn.addEventListener("click", copyJson);
     els.exportCsvBtn.addEventListener("click", exportCsv);
+    els.copyCsvBtn.addEventListener("click", copyCsv);
 
     setOperation("get");
     updateVisibility();
@@ -467,7 +471,9 @@
     els.resultCount.textContent = "";
     els.resultMeta.textContent = "";
     els.exportJsonBtn.disabled = true;
+    els.copyJsonBtn.disabled = true;
     els.exportCsvBtn.disabled = true;
+    els.copyCsvBtn.disabled = true;
     els.result.innerHTML = "";
     els.result.appendChild(h("div", { class: "error-banner", text: message }));
   }
@@ -478,7 +484,9 @@
     els.resultMeta.textContent = metaText(res, op);
     els.resultMeta.title = metaText(res, op);
     els.exportJsonBtn.disabled = !varbinds.length;
+    els.copyJsonBtn.disabled = !varbinds.length;
     els.exportCsvBtn.disabled = !varbinds.length;
+    els.copyCsvBtn.disabled = !varbinds.length;
     els.result.innerHTML = "";
 
     const banner = h(
@@ -541,9 +549,7 @@
     els.result.appendChild(h("table", { class: "data-table" }, thead, tbody));
   }
 
-  async function exportJson() {
-    const res = state.lastResponse;
-    if (!res) return;
+  function jsonContent(res) {
     const payload = {
       operation: state.lastOp,
       endpoint: res.endpoint,
@@ -553,13 +559,23 @@
       exportedAt: new Date().toISOString(),
       varbinds: res.varbinds || [],
     };
-    const name = "snmp-" + state.lastOp + "-" + U.timestampForFile() + ".json";
-    await U.saveFile(name, JSON.stringify(payload, null, 2));
+    return JSON.stringify(payload, null, 2);
   }
 
-  async function exportCsv() {
+  async function exportJson() {
     const res = state.lastResponse;
     if (!res) return;
+    const name = "snmp-" + state.lastOp + "-" + U.timestampForFile() + ".json";
+    await U.saveFile(name, jsonContent(res));
+  }
+
+  async function copyJson() {
+    const res = state.lastResponse;
+    if (!res || !(res.varbinds || []).length) return;
+    await U.copyText(jsonContent(res), "Copied JSON to clipboard");
+  }
+
+  function csvContent(res) {
     const header = ["index", "oid", "name", "module", "type", "value"];
     const lines = [header.join(",")];
     (res.varbinds || []).forEach((vb, i) => {
@@ -574,8 +590,20 @@
         ].join(",")
       );
     });
+    return lines.join("\r\n") + "\r\n";
+  }
+
+  async function exportCsv() {
+    const res = state.lastResponse;
+    if (!res) return;
     const name = "snmp-" + state.lastOp + "-" + U.timestampForFile() + ".csv";
-    await U.saveFile(name, lines.join("\r\n") + "\r\n");
+    await U.saveFile(name, csvContent(res));
+  }
+
+  async function copyCsv() {
+    const res = state.lastResponse;
+    if (!res || !(res.varbinds || []).length) return;
+    await U.copyText(csvContent(res), "Copied CSV to clipboard");
   }
 
   function prefill(op, oid) {
