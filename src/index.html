@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,61 +7,506 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header>
-      <h1>openMibBrowser</h1>
-      <span class="subtitle">Lightweight open-source SNMP MIB explorer</span>
-    </header>
-
-    <main>
-      <section class="toolbar">
-        <input
-          id="mibPath"
-          type="text"
-          placeholder="Absolute path to a .mib file (e.g. E:\mibs\MY-MIB.txt)"
-          spellcheck="false"
-        />
-        <button id="loadBtn" class="primary">Load file</button>
-        <span class="divider"></span>
-        <input
-          id="searchBox"
-          type="text"
-          placeholder="Search by name or OID..."
-          spellcheck="false"
-        />
-        <button id="searchBtn">Search</button>
-      </section>
-
-      <details class="paste-section">
-        <summary>Paste MIB text instead</summary>
-        <textarea
-          id="mibText"
-          rows="8"
-          placeholder="Paste ASN.1 MIB content here, then click Parse..."
-          spellcheck="false"
-        ></textarea>
-        <div>
-          <button id="loadTextBtn">Parse pasted text</button>
-        </div>
-      </details>
-
-      <div id="status" class="status"></div>
-
-      <section class="content">
-        <div class="panel tree-panel">
-          <h2>MIB Tree <span id="treeCount" class="badge"></span></h2>
-          <div id="tree" class="tree">
-            <p class="muted">No MIB loaded yet. Load a file or paste MIB text to begin.</p>
+    <div class="app">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="16" cy="6" r="2.6" />
+              <circle cx="7" cy="16" r="2.6" />
+              <circle cx="25" cy="16" r="2.6" />
+              <circle cx="12" cy="26" r="2.6" />
+              <circle cx="22" cy="26" r="2.6" />
+              <path d="M14 8.2 9 13.8M18 8.2l5 5.6M9 18.3l1.4 4.8M23 18.3l-1.4 4.8" />
+            </svg>
           </div>
-        </div>
-        <div class="panel details-panel">
-          <h2>Node details</h2>
-          <div id="details" class="details">
-            <p class="muted">Select a node in the tree or search results to see its details.</p>
+          <div class="brand-text">
+            <h1>openMibBrowser</h1>
+            <span class="brand-sub">SNMP MIB Explorer &amp; Toolkit</span>
           </div>
+          <button id="versionChip" class="version-chip" title="Version, theme &amp; updates">v—</button>
         </div>
-      </section>
-    </main>
 
-    <script src="main.js"></script>
+        <nav class="tabs" role="tablist" aria-label="Workspace">
+          <button class="tab active" data-view="mib" role="tab" aria-selected="true">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="3" r="1.5"/><circle cx="3.5" cy="8" r="1.5"/><circle cx="12.5" cy="8" r="1.5"/><circle cx="6.5" cy="13" r="1.5"/><path d="M7.1 4.2 4.4 7M8.9 4.2 11.6 7M4.3 9.3l1.6 2.4"/></svg>
+            MIB Browser
+          </button>
+          <button class="tab" data-view="snmp" role="tab" aria-selected="false">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h3l1.5-4 3 8L11 8h3"/></svg>
+            SNMP Query
+          </button>
+          <button class="tab" data-view="traps" role="tab" aria-selected="false">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2.2a4 4 0 0 0-4 4v2.6L2.6 11h10.8L12 8.8V6.2a4 4 0 0 0-4-4Z"/><path d="M6.4 12.6a1.8 1.8 0 0 0 3.2 0"/></svg>
+            Trap Receiver
+            <span id="trapBadge" class="tab-badge" hidden></span>
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <button id="updateBtn" class="icon-btn" title="Check for updates" aria-label="Check for updates">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.5 2.5v2.8h-2.8"/></svg>
+            <span id="updateDot" class="update-dot" hidden></span>
+          </button>
+          <div class="theme-switch" role="group" aria-label="Theme">
+            <button data-theme-choice="light" title="Light theme" aria-label="Light theme">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1"/></svg>
+            </button>
+            <button data-theme-choice="dark" title="Dark theme" aria-label="Dark theme">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z"/></svg>
+            </button>
+            <button data-theme-choice="system" title="System theme" aria-label="System theme">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2.6" width="12" height="8.4" rx="1.4"/><path d="M5.5 13.4h5M8 11v2.4"/></svg>
+            </button>
+          </div>
+          <button id="aboutBtn" class="icon-btn" title="About openMibBrowser" aria-label="About openMibBrowser">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v3.6"/><circle cx="8" cy="5" r=".6" fill="currentColor" stroke="none"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <!-- ============================ MIB Browser ============================ -->
+        <section id="view-mib" class="view active">
+          <aside class="sidebar">
+            <section class="panel sources-panel">
+              <div class="panel-head"><h2>MIB Sources</h2></div>
+              <div class="panel-body">
+                <div class="btn-row">
+                  <button id="pickFilesBtn" class="primary" title="Load MIB files (Ctrl+O)">Load files…</button>
+                  <button id="pickFolderBtn" title="Load a MIB folder (Ctrl+Shift+O)">Load folder…</button>
+                </div>
+                <div class="path-row">
+                  <input id="mibPath" type="text" list="recentPaths" placeholder="or enter a file / folder path" spellcheck="false" />
+                  <button id="loadPathBtn">Load</button>
+                </div>
+                <div class="btn-row">
+                  <button id="openPasteBtn">Paste MIB text</button>
+                  <button id="clearMibsBtn" class="danger-ghost">Clear all</button>
+                </div>
+                <div class="quick-actions">
+                  <button id="loadSampleBtn" class="quick-btn" title="Load the built-in sample MIB">Load sample MIB</button>
+                </div>
+                <p class="hint sources-hint">Tip: drag &amp; drop .mib files or folders anywhere on the window.</p>
+              </div>
+            </section>
+
+            <section class="panel recent-panel" id="recentPanel" hidden>
+              <div class="panel-head">
+                <h2>Recent</h2>
+                <button id="clearRecentBtn" class="ghost-sm">Clear</button>
+              </div>
+              <div id="recentList" class="recent-list"></div>
+            </section>
+
+            <section class="panel modules-panel">
+              <div class="panel-head">
+                <h2>Modules <span id="moduleCount" class="badge"></span></h2>
+                <button id="refreshMibsBtn" class="ghost-sm" title="Reload tree from backend">Refresh</button>
+              </div>
+              <div id="modulesList" class="panel-scroll"></div>
+            </section>
+
+            <section class="panel warnings-panel" id="warningsPanel" hidden>
+              <div class="panel-head">
+                <h2>Warnings <span id="warningCount" class="badge warn"></span></h2>
+                <button id="dismissWarningsBtn" class="link-btn">Dismiss</button>
+              </div>
+              <ul id="warningsList" class="warning-list panel-scroll"></ul>
+            </section>
+          </aside>
+
+          <section class="panel tree-panel">
+            <div class="panel-head tree-head">
+              <h2>OID Tree <span id="treeCount" class="badge"></span></h2>
+              <div class="tree-tools">
+                <button id="expandAllBtn" class="ghost-sm" title="Expand all nodes">Expand all</button>
+                <button id="collapseAllBtn" class="ghost-sm" title="Collapse all nodes">Collapse all</button>
+              </div>
+            </div>
+            <div class="search-bar">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.4"/><path d="m10.4 10.4 3.3 3.3"/></svg>
+              <input id="searchBox" type="search" placeholder="Search by name or OID…" spellcheck="false" autocomplete="off" />
+              <button id="clearSearchBtn" class="icon-btn sm" title="Clear search" hidden>×</button>
+            </div>
+            <div id="tree" class="tree panel-scroll"><p class="empty">No MIB loaded yet. Load a file or paste MIB text to begin.</p></div>
+          </section>
+
+          <aside class="panel details-panel">
+            <div class="panel-head">
+              <h2>Node Details</h2>
+              <div id="detailsActions" class="head-actions"></div>
+            </div>
+            <div id="details" class="details panel-scroll">
+              <p class="empty">Select a node in the tree or search results to see its details.</p>
+            </div>
+          </aside>
+        </section>
+
+        <!-- ============================ SNMP Query ============================ -->
+        <section id="view-snmp" class="view">
+          <aside class="sidebar">
+            <section class="panel">
+              <div class="panel-head"><h2>Target &amp; Credentials</h2></div>
+              <div class="panel-body form-stack">
+                <label class="field">
+                  <span>SNMP version</span>
+                  <select id="snmpVersion">
+                    <option value="v1">SNMP v1</option>
+                    <option value="v2c" selected>SNMP v2c</option>
+                    <option value="v3">SNMP v3</option>
+                  </select>
+                </label>
+                <div class="field-grid">
+                  <label class="field"><span>Host</span><input id="snmpHost" type="text" spellcheck="false" placeholder="127.0.0.1" /></label>
+                  <label class="field narrow"><span>Port</span><input id="snmpPort" type="number" min="1" max="65535" /></label>
+                </div>
+                <label class="field" id="communityField">
+                  <span>Community</span>
+                  <input id="snmpCommunity" type="text" spellcheck="false" placeholder="public" />
+                </label>
+                <div id="v3Fields" class="form-stack" hidden>
+                  <label class="field"><span>Username</span><input id="snmpUsername" type="text" spellcheck="false" autocomplete="off" /></label>
+                  <label class="field">
+                    <span>Security level</span>
+                    <select id="snmpSecLevel">
+                      <option value="noAuthNoPriv">noAuthNoPriv</option>
+                      <option value="authNoPriv">authNoPriv</option>
+                      <option value="authPriv">authPriv</option>
+                    </select>
+                  </label>
+                  <div id="authFields" class="form-stack">
+                    <div class="field-grid">
+                      <label class="field">
+                        <span>Auth protocol</span>
+                        <select id="snmpAuthProto">
+                          <option value="MD5">MD5</option>
+                          <option value="SHA1">SHA-1</option>
+                          <option value="SHA256">SHA-256</option>
+                          <option value="SHA512">SHA-512</option>
+                        </select>
+                      </label>
+                      <label class="field"><span>Auth password</span><input id="snmpAuthPass" type="password" autocomplete="new-password" /></label>
+                    </div>
+                  </div>
+                  <div id="privFields" class="form-stack">
+                    <div class="field-grid">
+                      <label class="field">
+                        <span>Priv protocol</span>
+                        <select id="snmpPrivProto">
+                          <option value="DES">DES</option>
+                          <option value="AES128" selected>AES-128</option>
+                          <option value="AES256">AES-256</option>
+                        </select>
+                      </label>
+                      <label class="field"><span>Priv password</span><input id="snmpPrivPass" type="password" autocomplete="new-password" /></label>
+                    </div>
+                  </div>
+                  <label class="field"><span>Context name</span><input id="snmpContext" type="text" spellcheck="false" /></label>
+                  <label class="field"><span>Context engine ID</span><input id="snmpContextEngine" type="text" spellcheck="false" placeholder="Hex, optional" /></label>
+                </div>
+                <div class="field-grid">
+                  <label class="field"><span>Timeout (ms)</span><input id="snmpTimeout" type="number" min="100" step="100" /></label>
+                  <label class="field"><span>Retries</span><input id="snmpRetries" type="number" min="0" max="10" /></label>
+                </div>
+                <div class="hint" id="snmpV3Hint" hidden>AES-256 requires SHA-256 or SHA-512 authentication.</div>
+              </div>
+            </section>
+          </aside>
+
+          <section class="snmp-main">
+            <section class="panel query-panel">
+              <div class="panel-head">
+                <h2>SNMP Operation</h2>
+                <div class="op-tabs" role="tablist" aria-label="SNMP operation">
+                  <button class="op-tab active" data-op="get">GET</button>
+                  <button class="op-tab" data-op="getnext">GETNEXT</button>
+                  <button class="op-tab" data-op="getbulk">GETBULK</button>
+                  <button class="op-tab" data-op="walk">WALK</button>
+                  <button class="op-tab" data-op="set">SET</button>
+                </div>
+              </div>
+              <div class="panel-body query-body">
+                <div id="queryOidBlock">
+                  <label class="field">
+                    <span id="oidsLabel">OIDs or node names (one per line)</span>
+                    <textarea id="snmpOids" rows="3" spellcheck="false" placeholder="sysDescr.0&#10;1.3.6.1.2.1.1.1.0"></textarea>
+                  </label>
+                </div>
+                <div id="queryWalkBlock" hidden>
+                  <label class="field">
+                    <span>Walk root OID or node name</span>
+                    <input id="walkRoot" type="text" spellcheck="false" placeholder="system or 1.3.6.1.2.1.1" />
+                  </label>
+                </div>
+                <div id="queryBulkRow" class="field-grid" hidden>
+                  <label class="field"><span>Non-repeaters</span><input id="bulkNonRepeaters" type="number" min="0" value="0" /></label>
+                  <label class="field"><span>Max-repetitions</span><input id="bulkMaxRepetitions" type="number" min="1" max="200" value="20" /></label>
+                </div>
+                <div id="querySetBlock" hidden>
+                  <div class="set-head">
+                    <span class="field-label">VarBinds to set</span>
+                    <button id="addSetRowBtn" class="ghost-sm">+ Add row</button>
+                  </div>
+                  <div id="setRows"></div>
+                </div>
+                <div class="query-actions">
+                  <button id="snmpRunBtn" class="primary">Run GET</button>
+                  <button id="snmpCancelBtn" class="danger" hidden>Cancel walk</button>
+                  <span id="snmpRunningHint" class="muted small" hidden>Running…</span>
+                  <span class="spacer"></span>
+                  <span id="snmpConfigSummary" class="muted small"></span>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel results-panel">
+              <div class="panel-head">
+                <h2>Results <span id="resultCount" class="badge"></span></h2>
+                <div class="head-actions">
+                  <span id="resultMeta" class="muted small"></span>
+                  <button id="exportJsonBtn" class="ghost-sm" disabled>Export JSON</button>
+                  <button id="exportCsvBtn" class="ghost-sm" disabled>Export CSV</button>
+                </div>
+              </div>
+              <div id="snmpResult" class="panel-scroll results-body">
+                <p class="empty">Configure a target and run an operation to see results here.</p>
+              </div>
+            </section>
+          </section>
+        </section>
+
+        <!-- ============================ Trap Receiver ============================ -->
+        <section id="view-traps" class="view">
+          <aside class="sidebar">
+            <section class="panel">
+              <div class="panel-head"><h2>Trap Listener</h2></div>
+              <div class="panel-body form-stack">
+                <div class="field-grid">
+                  <label class="field"><span>Bind address</span><input id="trapBindHost" type="text" spellcheck="false" placeholder="0.0.0.0" /></label>
+                  <label class="field narrow"><span>Port</span><input id="trapPort" type="number" min="1" max="65535" /></label>
+                </div>
+                <label class="field">
+                  <span>Community filter (v1/v2c)</span>
+                  <input id="trapCommunity" type="text" spellcheck="false" placeholder="Accept any" />
+                </label>
+                <details class="sub-section">
+                  <summary>SNMPv3 trap credentials</summary>
+                  <div class="form-stack">
+                    <label class="field"><span>Username</span><input id="trapV3User" type="text" spellcheck="false" autocomplete="off" /></label>
+                    <label class="field">
+                      <span>Security level</span>
+                      <select id="trapV3Level">
+                        <option value="noAuthNoPriv">noAuthNoPriv</option>
+                        <option value="authNoPriv">authNoPriv</option>
+                        <option value="authPriv">authPriv</option>
+                      </select>
+                    </label>
+                    <div id="trapV3AuthFields" class="field-grid">
+                      <label class="field">
+                        <span>Auth protocol</span>
+                        <select id="trapV3AuthProto">
+                          <option value="MD5">MD5</option>
+                          <option value="SHA1">SHA-1</option>
+                          <option value="SHA256">SHA-256</option>
+                          <option value="SHA512">SHA-512</option>
+                        </select>
+                      </label>
+                      <label class="field"><span>Auth password</span><input id="trapV3AuthPass" type="password" autocomplete="new-password" /></label>
+                    </div>
+                    <div id="trapV3PrivFields" class="field-grid">
+                      <label class="field">
+                        <span>Priv protocol</span>
+                        <select id="trapV3PrivProto">
+                          <option value="DES">DES</option>
+                          <option value="AES128">AES-128</option>
+                          <option value="AES256">AES-256</option>
+                        </select>
+                      </label>
+                      <label class="field"><span>Priv password</span><input id="trapV3PrivPass" type="password" autocomplete="new-password" /></label>
+                    </div>
+                  </div>
+                </details>
+                <div class="btn-row">
+                  <button id="trapStartBtn" class="primary">Start listener</button>
+                  <button id="trapStopBtn" class="danger" hidden>Stop listener</button>
+                </div>
+                <div class="status-box">
+                  <span id="trapStatusDot" class="dot"></span>
+                  <div>
+                    <div id="trapStatusTitle">Stopped</div>
+                    <div id="trapStatusDetail" class="muted small">Not listening</div>
+                  </div>
+                </div>
+                <div id="trapError" class="error-box" hidden></div>
+                <p class="hint">Port 162 is the standard trap port and may require administrator privileges. The listener accepts SNMPv1, v2c and v3 traps.</p>
+              </div>
+            </section>
+          </aside>
+
+          <section class="traps-main">
+            <section class="panel events-panel">
+              <div class="panel-head">
+                <h2>Received Traps <span id="trapCount" class="badge"></span></h2>
+                <div class="head-actions">
+                  <input id="trapFilter" class="filter-input" placeholder="Filter…" spellcheck="false" />
+                  <button id="exportTrapsBtn" class="ghost-sm" disabled>Export JSON</button>
+                  <button id="clearTrapsBtn" class="ghost-sm danger-ghost" disabled>Clear</button>
+                </div>
+              </div>
+              <div id="trapList" class="panel-scroll trap-list"></div>
+            </section>
+            <aside class="panel trap-detail-panel">
+              <div class="panel-head">
+                <h2>Trap Details</h2>
+                <div id="trapDetailActions" class="head-actions"></div>
+              </div>
+              <div id="trapDetail" class="panel-scroll trap-detail">
+                <p class="empty">Select a trap to inspect its varbinds.</p>
+              </div>
+            </aside>
+          </section>
+        </section>
+      </main>
+
+      <footer class="statusbar">
+        <span id="statusDot" class="status-dot"></span>
+        <span id="statusText" class="status-text">Ready</span>
+        <div class="status-right">
+          <span id="mibStat">0 nodes</span>
+          <span class="status-sep">·</span>
+          <span id="connStat">No target</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ============================ Paste MIB dialog ============================ -->
+    <div id="pasteModal" class="modal-backdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pasteTitle">
+        <div class="modal-header">
+          <h2 id="pasteTitle">Paste MIB text</h2>
+          <button class="icon-btn sm" data-close-modal="pasteModal" aria-label="Close">×</button>
+        </div>
+        <div class="modal-body">
+          <label class="field">
+            <span>Source name (optional)</span>
+            <input id="pasteName" type="text" spellcheck="false" placeholder="MY-MIB.txt" />
+          </label>
+          <label class="field">
+            <span>ASN.1 MIB content</span>
+            <textarea id="pasteText" rows="15" spellcheck="false" placeholder="MY-MIB DEFINITIONS ::= BEGIN&#10;  ...&#10;END"></textarea>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button data-close-modal="pasteModal">Cancel</button>
+          <button id="pasteParseBtn" class="primary">Parse MIB</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================ About / Settings dialog ============================ -->
+    <div id="aboutModal" class="modal-backdrop" hidden>
+      <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+        <div class="modal-header">
+          <h2 id="aboutTitle">About &amp; Settings</h2>
+          <button class="icon-btn sm" data-close-modal="aboutModal" aria-label="Close">×</button>
+        </div>
+        <div class="modal-body about-body">
+          <section class="about-hero">
+            <div class="brand-mark lg" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="16" cy="6" r="2.6" /><circle cx="7" cy="16" r="2.6" /><circle cx="25" cy="16" r="2.6" />
+                <circle cx="12" cy="26" r="2.6" /><circle cx="22" cy="26" r="2.6" />
+                <path d="M14 8.2 9 13.8M18 8.2l5 5.6M9 18.3l1.4 4.8M23 18.3l-1.4 4.8" />
+              </svg>
+            </div>
+            <div>
+              <h3>openMibBrowser <span id="aboutVersionBadge" class="version-chip static">v—</span></h3>
+              <p class="muted">Lightweight open-source SNMP MIB explorer and query toolkit. Load MIB modules, browse the OID tree, run SNMP v1/v2c/v3 queries, and receive traps.</p>
+            </div>
+          </section>
+
+          <div class="about-grid">
+            <section class="card about-card">
+              <h3>Version information</h3>
+              <dl class="kv">
+                <dt>Application</dt><dd>openMibBrowser</dd>
+                <dt>Version</dt><dd id="aboutVersion">—</dd>
+                <dt>Platform</dt><dd id="aboutPlatform">—</dd>
+                <dt>Tauri runtime</dt><dd id="aboutTauri">—</dd>
+                <dt>License</dt><dd id="aboutLicense">MIT</dd>
+              </dl>
+              <div class="btn-row">
+                <button id="openRepoBtn" class="ghost-sm">GitHub repository</button>
+                <button id="openReleasesBtn" class="ghost-sm">All releases</button>
+              </div>
+            </section>
+
+            <section class="card about-card">
+              <h3>Appearance</h3>
+              <p class="muted small">Choose how openMibBrowser looks. Your preference is saved for next time.</p>
+              <div class="theme-cards">
+                <button class="theme-card" data-theme-choice="light">
+                  <span class="theme-preview light"></span>
+                  <span><strong>Light</strong><small>Bright coconut &amp; ink</small></span>
+                </button>
+                <button class="theme-card" data-theme-choice="dark">
+                  <span class="theme-preview dark"></span>
+                  <span><strong>Dark</strong><small>Low-light slate</small></span>
+                </button>
+                <button class="theme-card" data-theme-choice="system">
+                  <span class="theme-preview system"></span>
+                  <span><strong>System</strong><small>Follow OS setting</small></span>
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <section class="card about-card" id="updatesSection">
+            <div class="section-head">
+              <h3>Updates</h3>
+              <label class="check-inline"><input id="autoUpdateToggle" type="checkbox" checked /> Check on startup</label>
+            </div>
+            <div class="update-row">
+              <span>Current version: <strong id="updateCurrentVersion">—</strong></span>
+              <button id="checkUpdateBtn" class="primary">Check for updates</button>
+            </div>
+            <div id="updateStatus" class="update-status muted">No update check performed yet.</div>
+            <div id="updateResult" class="update-result" hidden></div>
+          </section>
+
+          <section class="card about-card">
+            <h3>Keyboard shortcuts</h3>
+            <div class="shortcut-grid">
+              <span><kbd>Ctrl</kbd> + <kbd>F</kbd></span><span>Focus MIB search</span>
+              <span><kbd>Ctrl</kbd> + <kbd>O</kbd></span><span>Load MIB files</span>
+              <span><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd></span><span>Load MIB folder</span>
+              <span><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span><span>Run SNMP operation</span>
+              <span><kbd>Ctrl</kbd> + <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></span><span>Switch workspace tab</span>
+            </div>
+          </section>
+        </div>
+        <div class="modal-footer">
+          <span class="muted small">© openMibBrowser · MIT License</span>
+          <button class="primary" data-close-modal="aboutModal">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <datalist id="recentPaths"></datalist>
+
+    <div id="dropOverlay" class="drop-overlay" hidden>
+      <div class="drop-card">
+        <svg viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21V6"/><path d="m10 12 6-6 6 6"/><path d="M5 20v4a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3v-4"/></svg>
+        <div><strong>Drop to load MIB</strong><span>Files and folders (.mib, .txt, .my, …) will be parsed automatically</span></div>
+      </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/mib.js"></script>
+    <script src="js/snmp.js"></script>
+    <script src="js/traps.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/main.js"></script>
   </body>
 </html>

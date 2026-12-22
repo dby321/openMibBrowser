@@ -1,15 +1,18 @@
 # openMibBrowser
 
-轻量开源 SNMP MIB 浏览器，基于 [Tauri v2](https://v2.tauri.app/) 构建。加载 MIB 文件、浏览 OID 树、按名称或 OID 搜索，节点详情一目了然。原生桌面应用，离线可用，启动即用。
+轻量开源 SNMP MIB 浏览器与查询工具，基于 [Tauri v2](https://v2.tauri.app/) 构建。加载 MIB 文件、浏览 OID 树、按名称或 OID 搜索，执行 SNMP v1/v2c/v3 查询并接收 Trap。原生桌面应用，离线可用，启动即用。
 
 ## 功能
 
-- 加载本地 `.mib` 文件，或直接粘贴 ASN.1 MIB 文本解析
-- 树形浏览 OID 层级，内置标准 OID 根节点
-- 按节点名称（大小写不敏感）或数字 OID 快速搜索
-- 查看节点 SYNTAX / ACCESS / STATUS / 父节点 / Sub-ID / 描述
-- 跨平台：Windows、macOS（Intel & Apple Silicon）、Linux
-- MIT 开源
+- **MIB 管理**：加载本地 `.mib` 文件或整个目录，支持拖拽文件/文件夹到窗口、最近路径快速重载（最多 8 条）、一键加载内置示例 MIB，也可以直接粘贴 ASN.1 MIB 文本解析；支持多模块管理、移除模块、清空与解析警告提示
+- **快捷操作**：`Ctrl+O` 选择 MIB 文件、`Ctrl+Shift+O` 选择 MIB 目录、`Ctrl+F` 聚焦搜索、`Ctrl+Enter` 执行 SNMP 查询、`Ctrl+1/2/3` 切换工作区
+- **OID 树浏览**：树形展示 OID 层级，内置标准 OID 根节点，支持全部展开 / 折叠
+- **搜索与节点详情**：按节点名称（大小写不敏感）或数字 OID 搜索；查看 SYNTAX / ACCESS / STATUS / UNITS / INDEX / AUGMENTS / DEFVAL / OBJECTS / REFERENCE / 描述等完整信息
+- **SNMP 查询**：支持 SNMP v1 / v2c / v3（USM：MD5 / SHA-1 / SHA-256 / SHA-512 认证，DES / AES-128 / AES-256 加密，Context 配置），提供 GET / GETNEXT / GETBULK / SET / WALK（可取消），结果可导出为 JSON / CSV
+- **Trap 接收**：内置 SNMP v1 / v2c / v3 Trap 监听器，实时接收事件，支持社区过滤、详情查看、关键字过滤与 JSON 导出
+- **个性化与更新**：浅色 / 深色 / 跟随系统主题；关于页面展示版本信息；支持从 GitHub Releases 检查更新；常用键盘快捷键
+- **跨平台**：Windows、macOS（Intel & Apple Silicon）、Linux
+- **MIT 开源**
 
 ## 官网
 
@@ -48,8 +51,9 @@ npm run tauri build
 
 ## 项目结构
 
-- `src/`：Tauri 前端（原生 HTML/CSS/JS）
-- `src-tauri/`：Rust 后端与 MIB 解析器
+- `src/`：Tauri 前端（原生 HTML/CSS/JS，无构建步骤），`src/js/` 按功能拆分模块
+- `src-tauri/`：Rust 后端，包含 ASN.1 MIB 解析器、BER 编解码、SNMP v1/v2c/v3 客户端与 Trap 接收器
+- `src-tauri/capabilities/`：Tauri v2 权限配置
 - `website/`：官网静态落地页
 - `.github/workflows/release.yml`：跨平台发布工作流
 

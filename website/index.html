@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="openMibBrowser — 轻量开源 SNMP MIB 浏览器。加载 MIB 文件、浏览 OID 树、按名称或 OID 搜索，跨平台桌面应用。" />
-    <title>openMibBrowser — 轻量开源 SNMP MIB 浏览器</title>
+    <meta name="description" content="openMibBrowser — 轻量开源 SNMP MIB 浏览器与查询工具。加载 MIB、浏览 OID 树、搜索节点、执行 SNMP v1/v2c/v3 查询并接收 Trap，支持深浅主题与更新检查。" />
+    <title>openMibBrowser — 轻量开源 SNMP MIB 浏览器与查询工具</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -40,7 +40,7 @@
           <div class="hero-copy">
             <span class="eyebrow">轻量 · 开源 · 跨平台</span>
             <h1>看懂每一张 MIB，<br />只需一个轻量窗口。</h1>
-            <p class="lede">openMibBrowser 是一个轻量的开源 SNMP MIB 浏览器。加载 MIB 文件、浏览 OID 树、按名称或 OID 搜索，节点详情一目了然。原生桌面应用，离线可用，启动即用。</p>
+            <p class="lede">openMibBrowser 是一个轻量的开源 SNMP 工具箱。加载 MIB 文件、浏览 OID 树、按名称或 OID 搜索，还可直接执行 SNMP v1/v2c/v3 查询并实时接收 Trap。原生桌面应用，离线可用，启动即用。</p>
             <div class="hero-cta">
               <a class="btn btn-primary" href="https://github.com/dby321/openMibBrowser/releases/latest" target="_blank" rel="noopener">下载 openMibBrowser</a>
               <a class="btn btn-ghost" href="#quickstart">从源码运行</a>
@@ -85,16 +85,16 @@
       <section id="features" class="section band">
         <div class="container">
           <div class="section-head">
-            <h2>你需要的功能，一个都不少</h2>
-            <p>专注做好 MIB 浏览这一件事，界面干净，没有多余负担。</p>
+            <h2>从浏览 MIB 到真实查询，一个窗口搞定</h2>
+            <p>界面干净克制，没有多余负担——MIB 浏览、SNMP 查询与 Trap 接收触手可及。</p>
           </div>
           <div class="feature-grid">
-            <div class="feature-card"><div class="feature-icon">📂</div><h3>加载本地 MIB</h3><p>选择绝对路径的 <code>.mib</code> 文件，或直接从剪贴板粘贴 ASN.1 文本解析。</p></div>
-            <div class="feature-card"><div class="feature-icon">🌳</div><h3>OID 树形浏览</h3><p>按层级展开完整的 OID 树，内置标准根节点，结构关系一目了然。</p></div>
-            <div class="feature-card"><div class="feature-icon">🔍</div><h3>快速搜索</h3><p>按节点名称或数字 OID 实时检索，大小写不敏感，结果即刻定位。</p></div>
-            <div class="feature-card"><div class="feature-icon">📋</div><h3>节点详情</h3><p>查看 SYNTAX、ACCESS、STATUS、父节点、Sub-ID 与描述等完整信息。</p></div>
-            <div class="feature-card"><div class="feature-icon">⚡</div><h3>轻量启动</h3><p>原生桌面渲染，离线可用，占用小、启动快，不依赖浏览器标签页。</p></div>
-            <div class="feature-card"><div class="feature-icon">🔓</div><h3>开源跨平台</h3><p>MIT 协议开源，支持 Windows、macOS 与 Linux，代码可自由审计。</p></div>
+            <div class="feature-card"><div class="feature-icon">📂</div><h3>加载本地 MIB</h3><p>选择 <code>.mib</code> 文件或整个目录，支持拖拽加载、最近路径重载、内置示例 MIB 与 ASN.1 文本粘贴，多模块统一管理。</p></div>
+            <div class="feature-card"><div class="feature-icon">🌳</div><h3>OID 树形浏览</h3><p>按层级展开完整 OID 树，内置标准根节点，一键展开或折叠，结构关系一目了然。</p></div>
+            <div class="feature-card"><div class="feature-icon">🔍</div><h3>搜索与详情</h3><p>按名称或数字 OID 检索，查看 SYNTAX、ACCESS、STATUS、INDEX 与描述等完整信息。</p></div>
+            <div class="feature-card"><div class="feature-icon">⚡</div><h3>SNMP 查询</h3><p>支持 v1/v2c/v3（USM 认证加密）的 GET、GETNEXT、GETBULK、SET 与 WALK，结果可导出 JSON / CSV。</p></div>
+            <div class="feature-card"><div class="feature-icon">🔔</div><h3>Trap 接收</h3><p>内置 v1/v2c/v3 Trap 监听器，实时查看事件与 VarBinds，支持过滤与导出。</p></div>
+            <div class="feature-card"><div class="feature-icon">🎨</div><h3>主题与更新</h3><p>浅色 / 深色 / 跟随系统主题，版本信息与 GitHub Releases 更新检查，MIT 开源跨平台。</p></div>
           </div>
         </div>
       </section>
@@ -104,12 +104,12 @@
         <div class="container preview-grid">
           <div class="preview-copy">
             <h2>为专注而设计的界面</h2>
-            <p>左侧是清晰的 MIB 树，右侧是选中节点的完整详情。工具栏把「加载」与「搜索」放在最顺手的位置。没有弹窗，没有干扰——你看到的，就是你要的。</p>
+            <p>MIB Browser、SNMP Query 与 Trap Receiver 三个工作区清晰切换。左侧加载模块与筛选，中间浏览树或填写查询，右侧查看节点详情、查询结果与 Trap VarBinds。没有弹窗干扰——你看到的，就是你要的。</p>
             <ul class="tick-list">
-              <li>树节点点击即看详情</li>
-              <li>搜索结果一键定位</li>
-              <li>粘贴文本即时解析</li>
-              <li>原生窗口，离线可用</li>
+              <li>树节点点击即看详情，一键发起 GET / WALK</li>
+              <li>SNMP v3 USM 认证与加密配置</li>
+              <li>实时 Trap 事件与 VarBinds 检查</li>
+              <li>深浅主题切换，离线可用</li>
             </ul>
           </div>
           <div class="preview-visual">
@@ -163,7 +163,7 @@
           <div class="steps">
             <div class="step"><span class="step-num">1</span><div><h3>安装依赖</h3><div class="code-block"><code>npm install</code><button class="copy-btn" type="button" data-copy="npm install">复制</button></div></div></div>
             <div class="step"><span class="step-num">2</span><div><h3>启动应用</h3><div class="code-block"><code>npm run tauri dev</code><button class="copy-btn" type="button" data-copy="npm run tauri dev">复制</button></div></div></div>
-            <div class="step"><span class="step-num">3</span><div><h3>加载 MIB</h3><p>在应用里输入 <code>.mib</code> 文件的绝对路径，或展开「Paste MIB text」粘贴 ASN.1 内容，点击解析即可。</p></div></div>
+            <div class="step"><span class="step-num">3</span><div><h3>加载 MIB 并开始查询</h3><p>点击「Load files…」或直接把 <code>.mib</code> 文件/目录拖进窗口（也可点「Load sample MIB」加载示例），浏览 OID 树后即可在 SNMP Query 中查询，或在 Trap Receiver 中启动监听。</p></div></div>
           </div>
         </div>
       </section>
@@ -172,7 +172,7 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <a class="brand" href="#hero"><img src="favicon.svg" alt="" class="brand-mark" /><span class="brand-name">openMibBrowser</span></a>
-        <p>轻量开源 SNMP MIB 浏览器 · MIT License</p>
+        <p>轻量开源 SNMP MIB 浏览器与查询工具 · MIT License</p>
         <a href="https://github.com/dby321/openMibBrowser" target="_blank" rel="noopener">GitHub</a>
       </div>
     </footer>
