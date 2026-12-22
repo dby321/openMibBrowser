@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "openMibBrowser",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "identifier": "com.openmibbrowser.desktop",
   "build": {
     "frontendDist": "../src"
@@ -13,8 +13,8 @@
         "title": "openMibBrowser",
         "width": 1180,
         "height": 780,
-        "minWidth": 820,
-        "minHeight": 600
+        "minWidth": 360,
+        "minHeight": 520
       }
     ],
     "security": {

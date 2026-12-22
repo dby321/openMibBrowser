@@ -1,7 +1,7 @@
 {
   "name": "openmibbrowser",
   "private": true,
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Lightweight MIB browser built with Tauri (vanilla frontend)",
   "scripts": {
     "tauri": "tauri"

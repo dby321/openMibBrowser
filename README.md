@@ -11,7 +11,7 @@
 - **SNMP 查询**：支持 SNMP v1 / v2c / v3（USM：MD5 / SHA-1 / SHA-256 / SHA-512 认证，DES / AES-128 / AES-256 加密，Context 配置），提供 GET / GETNEXT / GETBULK / SET / WALK（可取消），结果可导出为 JSON / CSV
 - **Trap 接收**：内置 SNMP v1 / v2c / v3 Trap 监听器，实时接收事件，支持社区过滤、详情查看、关键字过滤与 JSON 导出
 - **个性化与更新**：浅色 / 深色 / 跟随系统主题；关于页面展示版本信息；支持从 GitHub Releases 检查更新；常用键盘快捷键
-- **跨平台**：Windows、macOS（Intel & Apple Silicon）、Linux
+- **跨平台与响应式**：Windows、macOS（Intel & Apple Silicon）、Linux；应用窗口缩窄至移动端宽度时自动切换为单列滚动布局，官网同样适配手机屏幕
 - **MIT 开源**
 
 ## 官网
