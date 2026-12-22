@@ -1,6 +1,6 @@
 [package]
 name = "open_mib_browser"
-version = "0.2.2"
+version = "0.2.3"
 description = "Lightweight open-source SNMP MIB browser built with Tauri"
 edition = "2021"
 
