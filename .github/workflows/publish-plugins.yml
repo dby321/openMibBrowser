@@ -1,0 +1,39 @@
+name: Publish plugin assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'release-assets/openmib-browser-extension.zip'
+      - 'release-assets/openmibrowser-idea.zip'
+      - 'release-assets/openmibrowser-vscode.vsix'
+      - '.github/workflows/publish-plugins.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Upload plugin assets to matching release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="v$VERSION"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              release-assets/openmib-browser-extension.zip \
+              release-assets/openmibrowser-idea.zip \
+              release-assets/openmibrowser-vscode.vsix \
+              --clobber
+            echo "Uploaded browser extension, IDEA and VS Code plugins to $TAG"
+          else
+            echo "Release $TAG not found yet; skipping upload."
+          fi
