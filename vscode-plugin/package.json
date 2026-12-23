@@ -1,0 +1,73 @@
+{
+  "name": "openmibrowser-snmp-companion",
+  "displayName": "openMibBrowser — SNMP Companion",
+  "description": "离线 SNMP 知识库、32 题知识小测验、37 套主题与工具箱（SNMPv3 口令生成、IPv4 子网计算、巡检清单）。",
+  "version": "0.3.2",
+  "publisher": "openmibrowser",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Education"
+  ],
+  "keywords": [
+    "snmp",
+    "mib",
+    "oid",
+    "network",
+    "snmpv3",
+    "quiz"
+  ],
+  "icon": "media/icon.png",
+  "main": "./extension.js",
+  "activationEvents": [
+    "onView:openmibrowser.companion",
+    "onCommand:openmibrowser.open"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "openmibrowser",
+          "title": "SNMP Companion",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "openmibrowser": [
+        {
+          "type": "webview",
+          "id": "openmibrowser.companion",
+          "name": "SNMP Companion",
+          "contextualTitle": "openMibBrowser"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "openmibrowser.open",
+        "title": "在编辑器标签中打开 SNMP Companion",
+        "category": "openMibBrowser",
+        "icon": "$(open-preview)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "openmibrowser.open",
+          "when": "view == openmibrowser.companion",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  }
+}

@@ -68,16 +68,16 @@ jobs:
           projectPath: src-tauri
           tagName: ${{ github.ref_name }}
           releaseName: 'openMibBrowser v__VERSION__'
-          releaseBody: '轻量开源 SNMP MIB 浏览器与离线 SNMP 工具箱。请从下方 Assets 选择对应平台的安装包，或下载 Chrome/Edge 浏览器插件与 IntelliJ IDEA 插件。'
+          releaseBody: '轻量开源 SNMP MIB 浏览器与离线 SNMP 工具箱。请从下方 Assets 选择对应平台的安装包，或下载 Chrome/Edge 浏览器扩展、IntelliJ IDEA 插件与 VS Code 插件。'
           releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}
           uploadWorkflowArtifacts: true
 
   extras:
-    name: Upload browser & IDEA plugin assets
+    name: Upload browser, IDEA & VS Code plugin assets
     needs: release
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: always() && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -85,19 +85,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Verify companion artifacts match tag
+      - name: Build and verify plugin artifacts match tag
         shell: bash
         run: |
           node scripts/build-companion.mjs
+          node vscode-plugin/build.mjs
           TAG_VERSION="${GITHUB_REF_NAME#v}"
           EXT_VERSION=$(node -p "require('./companion/manifest.json').version")
-          IDEA_VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
-          if [ "$EXT_VERSION" != "$TAG_VERSION" ] || [ "$IDEA_VERSION" != "$TAG_VERSION" ]; then
-            echo "::error::Plugin version mismatch: tag v$TAG_VERSION, extension $EXT_VERSION, idea $IDEA_VERSION"
+          IDEA_VERSION=$(grep -o '<version>[^<]*' idea-plugin/src/main/resources/META-INF/plugin.xml | head -1 | sed 's/<version>//')
+          VSCODE_VERSION=$(node -p "require('./vscode-plugin/build/vsix/extension/package.json').version")
+          APP_VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          if [ "$EXT_VERSION" != "$TAG_VERSION" ] || [ "$IDEA_VERSION" != "$TAG_VERSION" ] || [ "$VSCODE_VERSION" != "$TAG_VERSION" ] || [ "$APP_VERSION" != "$TAG_VERSION" ]; then
+            echo "::error::Plugin version mismatch: tag v$TAG_VERSION, extension $EXT_VERSION, idea $IDEA_VERSION, vscode $VSCODE_VERSION, app $APP_VERSION"
             exit 1
           fi
 
-      - name: Upload companion plugin zips
+      - name: Upload browser, IDEA and VS Code plugin assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
@@ -105,4 +108,5 @@ jobs:
           gh release upload "${GITHUB_REF_NAME}" \
             release-assets/openmib-browser-extension.zip \
             release-assets/openmibrowser-idea.zip \
+            release-assets/openmibrowser-vscode.vsix \
             --clobber

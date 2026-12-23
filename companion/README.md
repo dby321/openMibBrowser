@@ -1,6 +1,6 @@
 # openMibBrowser Companion
 
-浏览器扩展（Chrome / Edge Manifest V3）与 IntelliJ IDEA 插件共用的离线 Web 应用，包含：
+浏览器扩展（Chrome / Edge Manifest V3）、IntelliJ IDEA 插件与 VS Code 插件共用的离线 Web 应用，包含：
 
 - **SNMP 知识库**：23 篇协议速查，分类筛选、全文搜索、点击复制 OID/代码
 - **知识小测验**：32 题按分类与题量组卷，即时解析、成绩统计、错题回顾并可跳回知识点
@@ -23,9 +23,17 @@
 3. 确保内置插件 **Web Browser (JCEF)** 已启用；点击右侧工具窗口栏的 **SNMP Guide**。
 4. 支持 IDEA 2023.1–2026.3（since-build 231，until-build 263.*）。
 
+## VS Code 插件安装
+
+1. 下载 `openmibrowser-vscode.vsix`。
+2. VS Code 扩展面板右上角 `…` → **Install from VSIX…**，选择该文件。
+3. 点击活动栏 **SNMP Companion** 图标，或命令面板运行 `OpenMibBrowser: 在编辑器标签中打开 SNMP Companion`。
+4. 支持 VS Code 1.80+。
+
 ## 本地开发
 
 ```bash
 npm run build:companion   # 同步共享数据并打包 release-assets/openmib-browser-extension.zip
+npm run build:vscode      # 打包 release-assets/openmibrowser-vscode.vsix
 python3 -m http.server 8080 --directory companion   # 或直接打开 companion/app.html
 ```

@@ -7,6 +7,11 @@
 
   const REPO = "https://github.com/dby321/openMibBrowser";
   const RELEASES_PAGE = REPO + "/releases";
+  const PLUGIN_DOWNLOADS = {
+    extension: REPO + "/releases/latest/download/openmib-browser-extension.zip",
+    idea: REPO + "/releases/latest/download/openmibrowser-idea.zip",
+    vscode: REPO + "/releases/latest/download/openmibrowser-vscode.vsix",
+  };
   const LATEST_API = "https://api.github.com/repos/dby321/openMibBrowser/releases/latest";
   const CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000;
 
@@ -63,6 +68,9 @@
       aboutLicense: el("aboutLicense"),
       openRepoBtn: el("openRepoBtn"),
       openReleasesBtn: el("openReleasesBtn"),
+      openExtDownloadBtn: el("openExtDownloadBtn"),
+      openIdeaDownloadBtn: el("openIdeaDownloadBtn"),
+      openVscodeDownloadBtn: el("openVscodeDownloadBtn"),
       autoUpdateToggle: el("autoUpdateToggle"),
       updateCurrentVersion: el("updateCurrentVersion"),
       checkUpdateBtn: el("checkUpdateBtn"),
@@ -84,6 +92,15 @@
 
     els.openRepoBtn.addEventListener("click", () => U.openExternal(REPO));
     els.openReleasesBtn.addEventListener("click", () => U.openExternal(RELEASES_PAGE));
+    if (els.openExtDownloadBtn) {
+      els.openExtDownloadBtn.addEventListener("click", () => U.openExternal(PLUGIN_DOWNLOADS.extension));
+    }
+    if (els.openIdeaDownloadBtn) {
+      els.openIdeaDownloadBtn.addEventListener("click", () => U.openExternal(PLUGIN_DOWNLOADS.idea));
+    }
+    if (els.openVscodeDownloadBtn) {
+      els.openVscodeDownloadBtn.addEventListener("click", () => U.openExternal(PLUGIN_DOWNLOADS.vscode));
+    }
 
     els.autoUpdateToggle.addEventListener("change", () => {
       state.autoCheck = !!els.autoUpdateToggle.checked;

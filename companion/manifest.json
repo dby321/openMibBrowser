@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "openMibBrowser — SNMP Companion",
   "short_name": "openMibBrowser",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "离线 SNMP 知识库、32 题小测验、37 套主题与工具箱：口令生成、IPv4 子网计算、巡检清单。",
   "action": {
     "default_title": "打开 openMibBrowser SNMP Companion",
