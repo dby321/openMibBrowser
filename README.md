@@ -5,7 +5,7 @@
 ## 功能
 
 - **MIB 管理**：加载本地 `.mib` 文件或整个目录，支持拖拽文件/文件夹到窗口、最近路径快速重载（最多 8 条）、一键加载内置示例 MIB，也可以直接粘贴 ASN.1 MIB 文本解析；支持多模块管理、移除模块、清空与解析警告提示
-- **快捷操作**：`Ctrl+O` 选择 MIB 文件、`Ctrl+Shift+O` 选择 MIB 目录、`Ctrl+F` 聚焦搜索、`Ctrl+Enter` 执行 SNMP 查询、`Ctrl+1/2/3/4` 切换工作区
+- **快捷操作**：`Ctrl+O` 选择 MIB 文件、`Ctrl+Shift+O` 选择 MIB 目录、`Ctrl+F` 聚焦搜索、`Enter` / `Ctrl+Enter` 直接执行当前 SNMP 操作（GET/GETNEXT/GETBULK/WALK/SET；OID 输入框中 `Shift+Enter` 换行）、`Ctrl+1/2/3/4` 切换工作区
 - **SNMP 知识库与小测验**：内置 23 篇离线速查，覆盖协议模型与版本、报文/PDU/错误码、OID/MIB/SMI 与 BER 编码、SNMPv3 USM/VACM 与排障、Trap/Inform、常用 OID、安全加固与 net-snmp 命令；支持分类筛选、全文搜索、展开折叠与点击复制。附带 32 题知识小测验：可按分类与题量组卷，即时解析、成绩统计、错题回顾，并可一键跳回对应知识点
 - **OID 树浏览**：树形展示 OID 层级，内置标准 OID 根节点，支持全部展开 / 折叠
 - **搜索与节点详情**：按节点名称（大小写不敏感）或数字 OID 搜索；查看 SYNTAX / ACCESS / STATUS / UNITS / INDEX / AUGMENTS / DEFVAL / OBJECTS / REFERENCE / 描述等完整信息

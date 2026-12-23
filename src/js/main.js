@@ -90,6 +90,28 @@
         }
         return;
       }
+      // Enter directly runs the active SNMP operation (GET/GETNEXT/GETBULK/WALK/SET)
+      // without needing to click the Run button. Shift+Enter inserts a newline in the OID box.
+      if (
+        e.key === "Enter" &&
+        !mod &&
+        !e.altKey &&
+        !e.isComposing &&
+        e.keyCode !== 229 &&
+        !visibleModal()
+      ) {
+        const activeView = document.querySelector(".view.active");
+        if (activeView && activeView.id === "view-snmp") {
+          const tag = e.target && e.target.tagName;
+          const isTextarea = tag === "TEXTAREA";
+          if (tag !== "BUTTON" && tag !== "A" && tag !== "SELECT" && !(isTextarea && e.shiftKey)) {
+            e.preventDefault();
+            App.snmp.run();
+            return;
+          }
+        }
+      }
+
       if (!mod) return;
       const key = e.key.toLowerCase();
       const activeView = document.querySelector(".view.active");
