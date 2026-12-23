@@ -89,12 +89,12 @@
             <p>界面干净克制，没有多余负担——MIB 浏览、SNMP 查询与 Trap 接收触手可及。</p>
           </div>
           <div class="feature-grid">
-            <div class="feature-card"><div class="feature-icon">📂</div><h3>加载本地 MIB</h3><p>选择 <code>.mib</code> 文件或整个目录，支持拖拽加载、最近路径重载、内置示例 MIB 与 ASN.1 文本粘贴，多模块统一管理。</p></div>
-            <div class="feature-card"><div class="feature-icon">🌳</div><h3>OID 树形浏览</h3><p>按层级展开完整 OID 树，内置标准根节点，一键展开或折叠，结构关系一目了然。</p></div>
-            <div class="feature-card"><div class="feature-icon">🔍</div><h3>搜索与详情</h3><p>按名称或数字 OID 检索，查看 SYNTAX、ACCESS、STATUS、INDEX 与描述等完整信息。</p></div>
+            <div class="feature-card"><div class="feature-icon">📂</div><h3>MIB 加载与 OID 树</h3><p>选择 <code>.mib</code> 文件或整个目录，支持拖拽、内置示例与 ASN.1 文本粘贴；按层级展开完整 OID 树，一键展开或折叠。</p></div>
+            <div class="feature-card"><div class="feature-icon">🔍</div><h3>搜索与节点详情</h3><p>按名称或数字 OID 检索，查看 SYNTAX、ACCESS、STATUS、INDEX 与描述等完整信息。</p></div>
             <div class="feature-card"><div class="feature-icon">⚡</div><h3>SNMP 查询</h3><p>支持 v1/v2c/v3（USM 认证加密）的 GET、GETNEXT、GETBULK、SET 与 WALK，结果可导出 JSON / CSV。</p></div>
             <div class="feature-card"><div class="feature-icon">🔔</div><h3>Trap 接收</h3><p>内置 v1/v2c/v3 Trap 监听器，实时查看事件与 VarBinds，支持过滤与导出。</p></div>
-            <div class="feature-card"><div class="feature-icon">🎨</div><h3>主题与更新</h3><p>浅色 / 深色 / 跟随系统主题，版本信息与 GitHub Releases 更新检查，MIT 开源跨平台。</p></div>
+            <div class="feature-card"><div class="feature-icon">📘</div><h3>SNMP 知识库与测验</h3><p>23 篇离线协议速查 + 32 题知识小测验：分类筛选、全文搜索、即时解析、错题回顾，一键跳回对应知识点。</p></div>
+            <div class="feature-card"><div class="feature-icon">🎨</div><h3>37 套主题与插件中心</h3><p>参考 openTypora 的 36 套配色与经典暖白主题，每套含浅色 / 深色版本；插件中心内置知识测验、SNMPv3 口令生成、IPv4 子网计算与巡检清单。</p></div>
           </div>
         </div>
       </section>
@@ -104,12 +104,13 @@
         <div class="container preview-grid">
           <div class="preview-copy">
             <h2>为专注而设计的界面</h2>
-            <p>MIB Browser、SNMP Query 与 Trap Receiver 三个工作区清晰切换。左侧加载模块与筛选，中间浏览树或填写查询，右侧查看节点详情、查询结果与 Trap VarBinds。没有弹窗干扰——你看到的，就是你要的。</p>
+            <p>MIB Browser、SNMP Query、Trap Receiver 与 SNMP Guide 四个工作区清晰切换。左侧加载模块与筛选，中间浏览树或填写查询，右侧查看节点详情、查询结果与 Trap VarBinds；SNMP Guide 内置协议速查、知识小测验与插件中心。</p>
             <ul class="tick-list">
               <li>树节点点击即看详情，一键发起 GET / WALK</li>
               <li>SNMP v3 USM 认证与加密配置</li>
               <li>实时 Trap 事件与 VarBinds 检查</li>
-              <li>深浅主题切换，离线可用</li>
+              <li>23 篇离线知识库 + 32 题小测验，即时解析</li>
+              <li>37 套主题与 4 个内置插件，离线可用</li>
             </ul>
           </div>
           <div class="preview-visual">
@@ -138,8 +139,8 @@
       <section id="download" class="section band">
         <div class="container">
           <div class="section-head">
-            <h2>选择你的平台</h2>
-            <p>所有安装包均来自 GitHub Releases，下载后选择对应系统的资产即可。</p>
+            <h2>选择你的使用形态</h2>
+            <p>桌面版提供完整 MIB 浏览、SNMP 查询与 Trap 接收；浏览器扩展与 IDEA 插件提供离线 SNMP 知识库、测验与工具箱。</p>
           </div>
           <div class="download-grid">
             <a class="download-card" href="https://github.com/dby321/openMibBrowser/releases/latest" target="_blank" rel="noopener">
@@ -151,8 +152,14 @@
             <a class="download-card" href="https://github.com/dby321/openMibBrowser/releases/latest" target="_blank" rel="noopener">
               <div class="dl-icon">⬡</div><h3>Linux</h3><p>.deb · .AppImage</p><span class="dl-link">前往下载 →</span>
             </a>
+            <a class="download-card" href="https://github.com/dby321/openMibBrowser/releases/latest/download/openmib-browser-extension.zip" target="_blank" rel="noopener">
+              <div class="dl-icon">▤</div><h3>Chrome / Edge 扩展</h3><p>Manifest V3 · 离线知识库 + 测验 + 37 套主题 + 工具箱</p><span class="dl-link">下载扩展 zip →</span>
+            </a>
+            <a class="download-card" href="https://github.com/dby321/openMibBrowser/releases/latest/download/openmibrowser-idea.zip" target="_blank" rel="noopener">
+              <div class="dl-icon">◈</div><h3>IntelliJ IDEA 插件</h3><p>工具窗口内嵌 · 支持 IDEA 2023.1–2026.3</p><span class="dl-link">下载插件 zip →</span>
+            </a>
           </div>
-          <p class="download-note">未签名说明：安装包未做代码签名，首次运行可能被系统提示，请选择「仍要打开」。</p>
+          <p class="download-note">未签名说明：安装包未做代码签名，首次运行可能被系统提示，请选择「仍要打开」。浏览器扩展与 IDEA 插件解压/从磁盘安装即可，详见 README。</p>
         </div>
       </section>
 

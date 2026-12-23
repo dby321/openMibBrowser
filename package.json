@@ -1,10 +1,12 @@
 {
   "name": "openmibbrowser",
   "private": true,
-  "version": "0.2.3",
+  "version": "0.3.0",
   "description": "Lightweight MIB browser built with Tauri (vanilla frontend)",
   "scripts": {
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "build:companion": "node scripts/build-companion.mjs",
+    "build:idea": "node idea-plugin/build.mjs"
   },
   "devDependencies": {
     "@tauri-apps/api": "^2.0.0",

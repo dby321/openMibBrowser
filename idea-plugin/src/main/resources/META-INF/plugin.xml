@@ -1,0 +1,36 @@
+<idea-plugin>
+  <id>com.openmib.idea</id>
+  <name>openMibBrowser SNMP Guide</name>
+  <vendor>openMibBrowser</vendor>
+  <version>0.3.0</version>
+  <idea-version since-build="231" until-build="263.*"/>
+
+  <description><![CDATA[
+    <p>openMibBrowser 的离线 SNMP 知识库与工具箱，直接以内嵌浏览器工具窗口运行在 IntelliJ IDEA 中。</p>
+    <ul>
+      <li>SNMP 知识库：23 篇协议速查，覆盖报文/PDU/错误码、OID/MIB/SMI、BER 编码、SNMPv3 USM/VACM、Trap/Inform、常用 OID、安全加固与 net-snmp 命令。</li>
+      <li>知识小测验：32 题按分类与题量组卷，即时解析、成绩统计、错题回顾，可跳转对应知识点。</li>
+      <li>37 套主题：参考 openTypora 的 36 套配色与经典暖白主题，每套含浅色/深色版本，可搜索与实时预览。</li>
+      <li>工具箱：SNMPv3 口令生成、IPv4 子网计算、SNMP 巡检清单（本机持久化）。</li>
+    </ul>
+    <p>在右侧工具窗口栏点击 “SNMP Guide” 即可打开，完全离线可用。</p>
+  ]]></description>
+
+  <change-notes><![CDATA[
+    <ul>
+      <li>v0.3.0：首个 IntelliJ IDEA 插件版本，新增离线 SNMP 知识库、知识小测验、37 套主题与工具箱。</li>
+    </ul>
+  ]]></change-notes>
+
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.modules.jcef</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <toolWindow id="SNMP Guide"
+                anchor="right"
+                secondary="false"
+                canCloseContents="false"
+                icon="/icons/openmib.svg"
+                factoryClass="com.openmib.idea.SnmpGuideToolWindowFactory"/>
+  </extensions>
+</idea-plugin>

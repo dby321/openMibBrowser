@@ -1,4 +1,4 @@
-// Appearance (theme selection), application info, and update checking.
+// Application info, About dialog and update checking.
 (function () {
   const App = window.App;
   const { invoke } = App.api;
@@ -8,53 +8,16 @@
   const REPO = "https://github.com/dby321/openMibBrowser";
   const RELEASES_PAGE = REPO + "/releases";
   const LATEST_API = "https://api.github.com/repos/dby321/openMibBrowser/releases/latest";
-  const THEMES = ["light", "dark", "system"];
   const CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000;
 
   const state = {
     info: null,
-    themePref: "light",
     autoCheck: true,
     checking: false,
     updateCache: null,
   };
 
-  let mediaQuery = null;
   let els = {};
-
-  // ------------------------------------------------------------------ theme
-
-  function readThemePref() {
-    const saved = App.store.get("theme", "light");
-    return THEMES.includes(saved) ? saved : "light";
-  }
-
-  function resolveTheme(pref) {
-    if (pref === "system") {
-      const prefersDark = mediaQuery ? mediaQuery.matches : false;
-      return prefersDark ? "dark" : "light";
-    }
-    return pref === "dark" ? "dark" : "light";
-  }
-
-  function applyTheme(pref) {
-    const choice = THEMES.includes(pref) ? pref : "light";
-    state.themePref = choice;
-    document.documentElement.dataset.theme = resolveTheme(choice);
-    document.documentElement.dataset.themePref = choice;
-    document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
-      const active = btn.dataset.themeChoice === choice;
-      btn.classList.toggle("active", active);
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-    });
-    App.store.set("theme", choice);
-  }
-
-  function setTheme(pref) {
-    if (!THEMES.includes(pref)) return;
-    applyTheme(pref);
-    U.setStatus("Theme set to " + pref, "info");
-  }
 
   // ------------------------------------------------------------- version cmp
 
@@ -109,24 +72,8 @@
       aboutModal: el("aboutModal"),
     };
 
-    mediaQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-    if (mediaQuery) {
-      const onChange = () => {
-        if (state.themePref === "system") {
-          document.documentElement.dataset.theme = resolveTheme("system");
-        }
-      };
-      if (typeof mediaQuery.addEventListener === "function") mediaQuery.addEventListener("change", onChange);
-      else if (typeof mediaQuery.addListener === "function") mediaQuery.addListener(onChange);
-    }
-
     state.autoCheck = App.store.get("autoUpdate", true) !== false;
     if (els.autoUpdateToggle) els.autoUpdateToggle.checked = state.autoCheck;
-    applyTheme(readThemePref());
-
-    document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
-      btn.addEventListener("click", () => setTheme(btn.dataset.themeChoice));
-    });
 
     els.versionChip.addEventListener("click", () => openAbout("top"));
     els.aboutBtn.addEventListener("click", () => openAbout("top"));
@@ -455,8 +402,6 @@
     loadAppInfo,
     maybeAutoCheck,
     checkForUpdates,
-    applyTheme,
-    setTheme,
     compareVersions,
     getInfo: () => state.info,
   };

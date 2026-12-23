@@ -4,7 +4,7 @@
   const { el } = App;
   const U = App.utils;
 
-  const VIEWS = ["mib", "snmp", "traps"];
+  const VIEWS = ["mib", "snmp", "traps", "knowledge"];
   let lastFocused = null;
 
   function openModal(id) {
@@ -98,6 +98,9 @@
       if (key === "f" && activeId === "view-mib") {
         e.preventDefault();
         App.mib.focusSearch();
+      } else if (key === "f" && activeId === "view-knowledge") {
+        e.preventDefault();
+        App.knowledge.focusSearch();
       } else if (key === "o") {
         e.preventDefault();
         if (activeId !== "view-mib") showView("mib");
@@ -116,6 +119,9 @@
       } else if (key === "3") {
         e.preventDefault();
         showView("traps");
+      } else if (key === "4") {
+        e.preventDefault();
+        showView("knowledge");
       }
     });
   }
@@ -138,10 +144,14 @@
     setupModals();
     setupGlobalErrorHandling();
 
+    App.themes.init();
     App.settings.init();
     App.mib.init();
     App.snmp.init();
     App.traps.init();
+    App.knowledge.init();
+    App.quiz.init();
+    App.plugins.init();
     setupTabs();
     setupShortcuts();
 

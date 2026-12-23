@@ -5,6 +5,7 @@ node_modules/
 src-tauri/target/
 src-tauri/gen/
 dist/
+idea-plugin/build/
 
 # local tooling
 .cargo/
