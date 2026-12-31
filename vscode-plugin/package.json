@@ -2,7 +2,7 @@
   "name": "openmibrowser-snmp-companion",
   "displayName": "openMibBrowser — SNMP Companion",
   "description": "离线 SNMP 知识库、32 题知识小测验、37 套主题与工具箱（SNMPv3 口令生成、IPv4 子网计算、巡检清单）。",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "publisher": "openmibrowser",
   "license": "MIT",
   "engines": {

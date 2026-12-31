@@ -352,7 +352,10 @@
                 <h2>Received Traps <span id="trapCount" class="badge"></span></h2>
                 <div class="head-actions">
                   <input id="trapFilter" class="filter-input" placeholder="Filter…" spellcheck="false" />
-                  <button id="exportTrapsBtn" class="ghost-sm" disabled>Export JSON</button>
+                  <button id="copyTrapsJsonBtn" class="ghost-sm" title="Copy all received traps as JSON" disabled>Copy JSON</button>
+                  <button id="copyTrapsCsvBtn" class="ghost-sm" title="Copy all received traps as CSV" disabled>Copy CSV</button>
+                  <button id="exportTrapsBtn" class="ghost-sm" title="Export all received traps as JSON" disabled>Export JSON</button>
+                  <button id="exportTrapsCsvBtn" class="ghost-sm" title="Export all received traps as CSV" disabled>Export CSV</button>
                   <button id="clearTrapsBtn" class="ghost-sm danger-ghost" disabled>Clear</button>
                 </div>
               </div>
@@ -645,6 +648,7 @@
     <script src="js/knowledge-data.js"></script>
     <script src="js/quiz.js"></script>
     <script src="js/knowledge.js"></script>
+    <script src="js/plugin-codegen.js"></script>
     <script src="js/plugins.js"></script>
     <script src="js/main.js"></script>
   </body>

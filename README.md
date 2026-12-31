@@ -10,9 +10,9 @@
 - **OID 树浏览**：树形展示 OID 层级，内置标准 OID 根节点，支持全部展开 / 折叠
 - **搜索与节点详情**：按节点名称（大小写不敏感）或数字 OID 搜索；查看 SYNTAX / ACCESS / STATUS / UNITS / INDEX / AUGMENTS / DEFVAL / OBJECTS / REFERENCE / 描述等完整信息
 - **SNMP 查询**：支持 SNMP v1 / v2c / v3（USM：MD5 / SHA-1 / SHA-256 / SHA-512 认证，DES / AES-128 / AES-256 加密，Context 配置），提供 GET / GETNEXT / GETBULK / SET / WALK（可取消），结果可导出为 JSON / CSV
-- **Trap 接收**：内置 SNMP v1 / v2c / v3 Trap 监听器，实时接收事件，支持社区过滤、详情查看、关键字过滤与 JSON 导出
+- **Trap 接收**：内置 SNMP v1 / v2c / v3 Trap 监听器，实时接收事件，支持社区过滤、详情查看、关键字过滤；每条上报均保留原始报文十六进制，支持一键复制 JSON / CSV 与导出 JSON / CSV
 - **37 套主题**：参考 openTypora 的 36 套主题配色（默认、GitHub、羊皮纸、北欧、日光、樱花、海洋、森林、德古拉、东京夜、猫布奇诺、复古暖色、赛博朋克、蒸汽波等）并保留经典暖白主题，共 37 套；每套均含浅色 / 深色版本，支持浅色 / 深色 / 跟随系统模式、按名称搜索与实时预览
-- **插件中心**：参考 openTypora 的插件市场设计，内置 SNMP 知识测验、SNMPv3 口令生成、IPv4 子网计算与 SNMP 巡检清单 4 个离线插件，支持搜索、分类筛选、安装启用 / 停用与独立工作区
+- **插件中心**：参考 openTypora 的插件市场设计，内置 SNMP 知识测验、SNMPv3 口令生成、IPv4 子网计算、SNMP 巡检清单以及 Trap / SUBTREE 多语言编码生成 6 个离线插件，支持搜索、分类筛选、安装启用 / 停用与独立工作区；编码插件可生成 Java / Python / Go / C# / Node.js / PHP 的网络管理端与对端模拟端代码
 - **多端插件形态**：提供 Chrome / Edge Manifest V3 浏览器扩展、IntelliJ IDEA 插件（工具窗口内嵌 JCEF）与 VS Code 插件（活动栏视图 + 编辑器标签页），共享同一套离线 SNMP 知识库、32 题测验、37 套主题与工具箱；实时 UDP SNMP 查询、MIB 解析与 Trap 接收仍由原生桌面版提供
 - **个性化与更新**：关于页面展示版本信息；支持从 GitHub Releases 检查更新；常用键盘快捷键
 - **跨平台与响应式**：Windows、macOS（Intel & Apple Silicon）、Linux；应用窗口缩窄至移动端宽度时自动切换为单列滚动布局，官网同样适配手机屏幕

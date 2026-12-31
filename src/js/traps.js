@@ -62,6 +62,9 @@
       error: el("trapError"),
       filter: el("trapFilter"),
       exportBtn: el("exportTrapsBtn"),
+      exportCsvBtn: el("exportTrapsCsvBtn"),
+      copyJsonBtn: el("copyTrapsJsonBtn"),
+      copyCsvBtn: el("copyTrapsCsvBtn"),
       clearBtn: el("clearTrapsBtn"),
       list: el("trapList"),
       count: el("trapCount"),
@@ -98,6 +101,9 @@
     els.stopBtn.addEventListener("click", stopListener);
     els.clearBtn.addEventListener("click", clearEvents);
     els.exportBtn.addEventListener("click", exportEvents);
+    els.exportCsvBtn.addEventListener("click", exportEventsCsv);
+    els.copyJsonBtn.addEventListener("click", copyEventsJson);
+    els.copyCsvBtn.addEventListener("click", copyEventsCsv);
     els.filter.addEventListener("input", () => {
       state.filter = els.filter.value.trim().toLowerCase();
       renderList();
@@ -258,7 +264,7 @@
     if (state.events.some((e) => e.id === event.id)) return;
     const wasEmpty = state.events.length === 0;
     state.events.push(event);
-    if (state.events.length > 2000) state.events.splice(0, state.events.length - 2000);
+    if (state.events.length > 5000) state.events.splice(0, state.events.length - 5000);
     state.flashId = event.id;
     if (state.follow || wasEmpty || state.selectedId == null) {
       state.selectedId = event.id;
@@ -272,7 +278,7 @@
         if (node) node.classList.remove("flash");
       }
     }, 1300);
-    const label = event.trapName || event.category || event.trapOid || "trap";
+    const label = event.trapName || event.category || event.trapOid || (event.warning ? "rejected/raw packet" : "trap");
     U.setStatus("Trap received: " + label + " from " + event.source, "success");
   }
 
@@ -304,6 +310,9 @@
     const filtered = events.filter((ev) => eventMatches(ev, state.filter));
     els.count.textContent = state.filter ? "(" + filtered.length + " of " + events.length + ")" : "(" + events.length + ")";
     els.exportBtn.disabled = !events.length;
+    els.exportCsvBtn.disabled = !events.length;
+    els.copyJsonBtn.disabled = !events.length;
+    els.copyCsvBtn.disabled = !events.length;
     els.clearBtn.disabled = !events.length;
     els.list.innerHTML = "";
     if (!events.length) {
@@ -388,6 +397,17 @@
           on: { click: () => U.copyText(JSON.stringify(ev, null, 2), "Copied trap JSON") },
         },
         "Copy JSON"
+      )
+    );
+    els.detailActions.appendChild(
+      h(
+        "button",
+        {
+          class: "ghost-sm",
+          title: "Copy this trap as CSV",
+          on: { click: () => U.copyText(eventsToCsv([ev]), "Copied trap CSV") },
+        },
+        "Copy CSV"
       )
     );
     if (ev.trapOid) {
@@ -481,6 +501,28 @@
     }
     body.appendChild(section);
 
+    if (ev.rawHex) {
+      const rawSection = h("div", { class: "detail-section" });
+      rawSection.appendChild(
+        h(
+          "div",
+          { class: "detail-section-head" },
+          h("h3", { text: "Raw packet (hex)" }),
+          h(
+            "button",
+            {
+              class: "copy-mini",
+              title: "Copy raw packet hex",
+              on: { click: () => U.copyText(ev.rawHex, "Copied raw hex") },
+            },
+            "Copy"
+          )
+        )
+      );
+      rawSection.appendChild(h("pre", { class: "trap-raw", text: ev.rawHex }));
+      body.appendChild(rawSection);
+    }
+
     els.detail.innerHTML = "";
     els.detail.appendChild(body);
     els.detail.scrollTop = 0;
@@ -502,15 +544,89 @@
     }
   }
 
+  function trapsPayload(events) {
+    return {
+      exportedAt: new Date().toISOString(),
+      count: events.length,
+      events,
+    };
+  }
+
+  const CSV_COLUMNS = [
+    "id",
+    "receivedAt",
+    "source",
+    "version",
+    "community",
+    "trapOid",
+    "trapName",
+    "category",
+    "uptime",
+    "warning",
+    "varbindCount",
+    "varbinds",
+    "rawHex",
+  ];
+
+  function eventCsvRow(ev) {
+    const varbinds = (ev.varbinds || []).map((vb) => ({
+      oid: vb.oid || "",
+      name: vb.name || "",
+      type: vb.valueType || "",
+      value: vb.value == null ? "" : String(vb.value),
+    }));
+    const receivedAt = ev.receivedAt ? new Date(ev.receivedAt).toISOString() : "";
+    return [
+      ev.id,
+      receivedAt,
+      ev.source || "",
+      ev.version || "",
+      ev.community || "",
+      ev.trapOid || "",
+      ev.trapName || "",
+      ev.category || "",
+      ev.uptime || "",
+      ev.warning || "",
+      varbinds.length,
+      JSON.stringify(varbinds),
+      ev.rawHex || "",
+    ]
+      .map((v) => U.csvEscape(v))
+      .join(",");
+  }
+
+  function eventsToCsv(events) {
+    const lines = [CSV_COLUMNS.join(",")];
+    for (const ev of events) lines.push(eventCsvRow(ev));
+    return lines.join("\r\n");
+  }
+
   async function exportEvents() {
     if (!state.events.length) return;
-    const payload = {
-      exportedAt: new Date().toISOString(),
-      count: state.events.length,
-      events: state.events,
-    };
     const name = "snmp-traps-" + U.timestampForFile() + ".json";
-    await U.saveFile(name, JSON.stringify(payload, null, 2));
+    await U.saveFile(name, JSON.stringify(trapsPayload(state.events), null, 2));
+  }
+
+  async function exportEventsCsv() {
+    if (!state.events.length) return;
+    const name = "snmp-traps-" + U.timestampForFile() + ".csv";
+    await U.saveFile(name, eventsToCsv(state.events));
+  }
+
+  async function copyEventsJson() {
+    if (!state.events.length) return;
+    await U.copyText(
+      JSON.stringify(trapsPayload(state.events), null, 2),
+      "Copied " + state.events.length + " trap(s) as JSON"
+    );
+  }
+
+  async function copyEventsCsv() {
+    if (!state.events.length) return;
+    await U.copyText(
+      eventsToCsv(state.events),
+      "Copied " + state.events.length + " trap(s) as CSV"
+    );
   }
 
   function onShow() {

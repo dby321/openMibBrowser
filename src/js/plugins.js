@@ -17,6 +17,8 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18.5" r="2.2"/><circle cx="19" cy="18.5" r="2.2"/><path d="M12 7.2v4.3m0 0-5.7 5.1M12 11.5l5.7 5.1"/><circle cx="12" cy="11.5" r="1.2" fill="currentColor" stroke="none"/></svg>',
     checklist:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.2 6 1.4 1.4L7 5M3.2 12l1.4 1.4L7 11M3.2 18l1.4 1.4L7 17"/></svg>',
+    code:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4l-3 16"/></svg>',
     search:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m15.8 15.8 4.7 4.7"/></svg>',
     back:
@@ -660,6 +662,30 @@
       permissions: ["localStorage"],
       render: renderChecklistStage,
     },
+    {
+      id: "trap-codegen",
+      name: "Trap 多语言编码",
+      version: "1.0.0",
+      author: "openMibBrowser 官方",
+      category: "开发",
+      tags: ["Trap", "BER", "Python", "Java", "Go", "C#", "Node.js", "PHP", "模拟器"],
+      description: "生成 Java / Python / Go / C# / Node.js / PHP 的 SNMP Trap 接收端（NMS）与发送端（对端模拟）编码逻辑，参数可调，支持复制与下载。",
+      icon: "code",
+      permissions: ["none"],
+      render: (container, notify) => App.codegen.renderTrap(container, notify),
+    },
+    {
+      id: "subtree-codegen",
+      name: "SUBTREE 多语言编码",
+      version: "1.0.0",
+      author: "openMibBrowser 官方",
+      category: "开发",
+      tags: ["SUBTREE", "GetBulk", "GetNext", "BER", "OID", "Agent", "模拟器"],
+      description: "生成主流后端语言的 SUBTREE 遍历客户端（GetBulk / GetNext）与 Agent 子树响应模拟器，包含 OID 字典序比较、endOfMibView 与 BER 编解码。",
+      icon: "code",
+      permissions: ["none"],
+      render: (container, notify) => App.codegen.renderSubtree(container, notify),
+    },
   ];
 
   const state = {
@@ -738,7 +764,7 @@
 
     els.list.textContent = "";
     if (!filtered.length) {
-      const empty = h("div", { class: "plug-empty market-empty" }, "没有找到匹配的插件，试试搜索「测验」「口令」「子网」或「清单」。");
+      const empty = h("div", { class: "plug-empty market-empty" }, "没有找到匹配的插件，试试搜索「测验」「口令」「子网」「编码」或「清单」。");
       els.list.appendChild(empty);
       return;
     }
